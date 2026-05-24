@@ -13,3 +13,4 @@ class Property(models.Model):
     
     # === FINANCIAL FIELDS ===
     price = fields.Float(string='Monthly Rent', required=True)
+    deposite_required = fields.Float (string='security deposit')
