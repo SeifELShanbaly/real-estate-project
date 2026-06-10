@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- tenant List View (Tree) -->
+    <record id="view_lease_tree" model="ir.ui.view">
+        <field name="name">real_estate.lease.tree</field>
+        <field name="model">real_estate.lease</field>
+        <field name="arch" type="xml">
+            <tree string="leases">
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="tenant_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="monthly_rent"/>
+                <field name="deposit_paid"/>
+                <field name="currency_id"/>
+                <field name="state"/>
+                <field name="duration_months"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_lease_form" model="ir.ui.view">
+        <field name="name">real_estate.lease.form</field>
+        <field name="model">real_estate.lease</field>
+        <field name="arch" type="xml">
+            <form string="lease">
+                <header>
+                    <button name="make_active" string="make active" type="object" invisible="state in ['active']"/>
+                    <button name="make_draft" string="make draft" type="object" invisible="state in ['draft']"/>
+                    <button name="make_at_risk" string="make at risk" type="object" invisible="state in ['at_risk']"/>
+                    <button name="make_expired" string="make expired" type="object" invisible="state in ['expired']"/>
+                    <button name="get_property_data" string="get property data" type="object"/>
+                    <button name="update_property_price" string="update property price" type="object"/>
+                    <field name= "state" widget="statusbar" statusbar_visible="draft,active,at_risk,expired,cancelled"/>
+                    
+                </header>
+                <sheet>
+                    <div class ="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="lease name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Basic Information"  groups="real_estate.group_property_manager">
+                            <field name="name"/>
+                            <field name="property_id"/>
+                            <field name="tenant_id"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="monthly_rent"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Financial Information">
+                            <field name="deposit_paid"/>
+                            <field name="currency_id"/>
+                            <field name="notes"/>
+                            <field name="tenant_info"/>
+                            <field name="duration_months"/>
+                            <field name="is_active"/>
+                            <!-- <field name="state"/> -->
+                        </group>
+                    </group>
+                    <group string="Additional Information">
+                       
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

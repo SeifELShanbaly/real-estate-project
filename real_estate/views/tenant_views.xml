@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- tenant List View (Tree) -->
+    <record id="view_tenant_tree" model="ir.ui.view">
+        <field name="name">real_estate.tenant.tree</field>
+        <field name="model">real_estate.tenant</field>
+        <field name="arch" type="xml">
+            <tree string="tenats">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="mobile"/>
+                <field name="city"/>
+                <field name="date_joined"/>
+                <field name="date_of_birth"/>
+                <field name="notes"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_tenant_form" model="ir.ui.view">
+        <field name="name">real_estate.tenant.form</field>
+        <field name="model">real_estate.tenant</field>
+        <field name="arch" type="xml">
+            <form string="tenant">
+                <!-- <header>
+               <button name ="mark_as_available" string="mark as available" type="object" 
+               invisible="available"
+                class="oe_highlight"
+               
+               ></button>
+               <button name ="mark_as_unavailable" string="mark as unavailable" type="object" invisible ="not available"
+               
+               ></button>
+               <button name ="change_monthly_price" string="change monthly price" type="object" class="oe_highlight"
+               
+               ></button>
+               <button name ="add_monthly_price" string="add monthly price" type="object" class="oe_highlight" invisible="price >=1000"
+               
+               ></button>
+               <button name ="get_available_properties" string="get available properties" type="object" class="oe_highlight"
+               
+               ></button>
+               </header> -->
+                <sheet>
+                    <div class ="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="tenant name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Basic Information">
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="mobile"/>
+                        </group>
+                        <group string="Financial Information">
+                            <field name="city"/>
+                            <field name="date_joined"/>
+                            <field name="date_of_birth"/>
+                            <field name="notes"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <group string="Additional Information">
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Leases">
+                            <field name="lease_ids" >
+                                <tree>
+                                    <field name="name" />
+                                    <field name="property_id" />
+                                    <field name="start_date" />
+                                    <field name="end_date" />
+                                    <!-- <field name="lease_remaining_days" /> -->
+                                    <field name="state" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
