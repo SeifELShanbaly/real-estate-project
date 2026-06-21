@@ -26,9 +26,9 @@
                 <sheet>
                     <group>
                         <group>
+                            <field name="lease_id"/>
                             <field name="name"/>
                             <field name="property_id"/>
-                            <field name="lease_id"/>
                             <field name="tenant_id" readonly="1"/>
                             <field name="tenant_phone"/>
                             <field name="completion_date"/>
@@ -41,6 +41,7 @@
                             <field name="assigned_to"/>
                             <field name="preferred_date"/>
                             <field name="scheduled_date"/>
+                            <field name="description"/>
                         </group>
                     </group>
                     <notebook>
@@ -52,6 +53,11 @@
                         </page>
                     </notebook>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>

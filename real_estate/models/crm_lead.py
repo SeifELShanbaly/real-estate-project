@@ -1,57 +1,44 @@
-from odoo import fields, models, api
-from odoo.exceptions import ValidationError, UserError
-
+from odoo import models, fields, api
 
 
 class CrmLead(models.Model):
-  
-    _inherit = 'crm.lead'
-    _description = 'crm lead'
+    _inherit = "crm.lead"
 
-    agency = fields.Char(string="agency",
-        help = 'the agency ')
+    property_type = fields.Selection(
+        [
+            ("apartment", "Apartment"),
+            ("house", "House"),
+            ("villa", "Villa"),
+            ("commercial", "Commercial"),
+        ],
+        string="Property Type",
+        required=True,
+    )
     
     
+    created_tenant = fields.Boolean(string="Tenant Created", default=False)
+    created_from_api = fields.Boolean(string="Created From API", readonly=True )
 
-    phone = fields.Char(required=True)
-    phone_2 = fields.Char(required=True)
+    def toggle_active(self):
+        res = super(CrmLead, self).toggle_active()
+        for rec in self:
+            rec.write({"description": "restored"})
+        return res
 
-    def action_set_won_rainbowman(self):
-        # self.set_revenue()
-        self.check_revenue()
-        print("hiii")
-        self.won_message_to_print()
-        return super (CrmLead, self).action_set_won_rainbowman()
-        # raise ValidationError("you cant do it")
+    def create_tenant(self):
+        leads = self.search([
+            ("email_from", "!=", False),
+            ("property_type", "!=", False),
+            ("created_tenant", "!=", True),
+        ])
 
-       
-    
-    def won_message_to_print(self):
-        print("Lead" + self.name + "with number" + self.phone )
-
-    # def set_revenue(self,amount=1000):
-    #     self.expected_revenue = amount
-
-
-    def check_revenue(self):
-        if self.expected_revenue < 2000:
-            raise ValidationError("the expected revenue must be > 2000")
-        elif not self.email_from:
-            raise ValidationError("Email is requeird")    
-        
-    def write (self, vals):
-        res = super(CrmLead, self).write(vals)
-
-        if 'email_from' in vals:
-            print(self.email_from)
-
+        for lead in leads:
+            self.env["real_estate.tenant"].create(
+                {
+                    "name": lead.name,
+                    "property_type": lead.property_type,
+                    "email": lead.email_from ,
+                }
+            ) 
+            lead.write({"created_tenant": True})
             
-    # def unlink (self):
-    #     for lead in self:
-    #         # if 9 in lead.tag_ids.ids:
-    #         if 9 in lead.partner_id.category_id.ids or not lead.partner_id:
-    #             raise ValidationError("cant delete")
-    #     return super (CrmLead,self).unlink        
- 
-
-        

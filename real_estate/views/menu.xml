@@ -40,6 +40,16 @@
             </p>
         </field>
     </record>
+    <record id="action_lease_payment" model="ir.actions.act_window">
+        <field name="name">Lease Payments</field>
+        <field name="res_model">lease.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create New Lease Payment
+            </p>
+        </field>
+    </record>
     <!-- Main Menu -->
     <menuitem id="menu_real_estate_root"
               name="Real Estate"
@@ -68,4 +78,10 @@
               parent="menu_real_estate_root"
               action="action_maintenance_request"
               sequence="16"/>
+    <!-- Lease Payments Menu -->
+    <menuitem id="menu_lease_payment"
+              name="Lease Payments"
+              parent="menu_real_estate_root"
+              action="action_lease_payment"
+              sequence="17"/>
 </odoo>

@@ -55,6 +55,8 @@
                             <field name="email"/>
                             <field name="phone"/>
                             <field name="mobile"/>
+                            <field name="property_type"/>
+                            <field name="created_from_api"/>
                         </group>
                         <group string="Financial Information">
                             <field name="city"/>
@@ -83,6 +85,23 @@
                     </notebook>
                 </sheet>
             </form>
+        </field>
+    </record>
+    <record id="view_tenant_search" model="ir.ui.view">
+        <field name="name">real_estate.tenant.search</field>
+        <field name="model">real_estate.tenant</field>
+        <field name="arch" type="xml">
+            <search string="Search Tenants">
+                <field name="name"/>
+                <field name="email"/>
+                <separator/>
+               
+                <filter string="created from API"
+                    name="created_from_api"
+                    domain="[('created_from_api', '=', True)]"/>
+                <separator/>
+
+            </search>
         </field>
     </record>
 </odoo>

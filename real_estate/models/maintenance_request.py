@@ -1,41 +1,65 @@
 from odoo import models, fields, api
 
+
 class MaintenanceRequest(models.Model):
-    _name = 'maintenance.request'
-    _description = 'Property Maintenance Request'
-    
-    name = fields.Char()
-    property_id = fields.Many2one('real_estate.property', required=True)
-    lease_id = fields.Many2one('real_estate.lease')
-    tenant_id = fields.Many2one(related='lease_id.tenant_id', store=True)
-    
-    issue_type = fields.Selection([
-        ('plumbing', 'Plumbing'),
-        ('electrical', 'Electrical'),
-        ('air_condition', 'Air Condition'),
-        ('appliance', 'Appliance'),
-        ('other', 'Other')
-    ], required=True)
+    _name = "maintenance.request"
+    _description = "Property Maintenance Request"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+
+    name = fields.Char(readonly=True, default="New")
+    lease_id = fields.Many2one("real_estate.lease", string="Lease")
+    tenant_id = fields.Many2one(related="lease_id.tenant_id", store=True)
+    property_id = fields.Many2one(related="lease_id.property_id", store=True)
+
+    issue_type = fields.Selection(
+        [
+            ("plumbing", "Plumbing"),
+            ("electrical", "Electrical"),
+            ("air_condition", "Air Condition"),
+            ("appliance", "Appliance"),
+            ("other", "Other"),
+        ],
+        required=True,
+    )
     description = fields.Text(required=True, tracking=True)
-    urgency = fields.Selection([
-        ('low', 'Low'),
-        ('medium', 'Medium'),
-        ('high', 'High'),
-        ('emergency', 'Emergency')
-    ], default='medium', required=True)
-    
-    state = fields.Selection([
-        ('draft', 'Draft'),
-        ('submitted', 'Submitted'),
-        ('assigned', 'Assigned'),
-        ('in_progress', 'In Progress'),
-        ('done', 'Completed'),
-        ('cancelled', 'Cancelled')
-    ], default='draft', tracking=True)
-    
-    assigned_to = fields.Many2one('res.users', string='Assigned To')
-    scheduled_date = fields.Date()
+    urgency = fields.Selection(
+        [
+            ("low", "Low"),
+            ("medium", "Medium"),
+            ("high", "High"),
+            ("emergency", "Emergency"),
+        ],
+        default="medium",
+        required=True,
+    )
+
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("submitted", "Submitted"),
+            ("assigned", "Assigned"),
+            ("in_progress", "In Progress"),
+            ("done", "Completed"),
+            ("cancelled", "Cancelled"),
+        ],
+        default="draft",
+        tracking=True,
+    )
+
+    assigned_to = fields.Many2one("res.users", string="Assigned To")
+    scheduled_date = fields.Date(tracking=True)
     completion_date = fields.Date()
-    actual_cost = fields.Float()
-    preferred_date = fields.Date(string='Preferred Maintenance Date')
-    tenant_phone = fields.Char(string='Tenant Contact Phone')
+    actual_cost = fields.Float(tracking=True)
+    preferred_date = fields.Date(string="Preferred Maintenance Date")
+    tenant_phone = fields.Char(string="Tenant Contact Phone")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """تعديل دالة الإنشاء لتدعم أودو 17 وقراءة القوائم بدون أخطاء"""
+        for vals in vals_list:
+            if vals.get("name", "New") == "New":
+                vals["name"] = (
+                    self.env["ir.sequence"].next_by_code("real_estate.maintenance")
+                    or "New"
+                )
+        return super(MaintenanceRequest, self).create(vals_list)

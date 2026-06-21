@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard View -->
+    <record id="view_change_tenant_wizard_form" model="ir.ui.view">
+        <field name="name">change.tenant.wizard.form</field>
+        <field name="model">change.tenant.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Change Tenant">
+                    <group>
+                        <field name="tenant_id"/>
+                    </group>
+                
+                <footer>
+                    <button name="action_change_tenant" string="Submit Request" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!-- Wizard Action -->
+    <record id="action_change_tenant_wizard" model="ir.actions.act_window">
+        <field name="name">Change Tenant</field>
+        <field name="res_model">change.tenant.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -9,4 +9,22 @@
             <field name="company_id" eval="False"/>
         </record>
     </data>
+    <data noupdate="1">
+        <record id="seq_real_estate_maintenance" model="ir.sequence">
+            <field name="name">Real Estate Maintenance</field>
+            <field name="code">real_estate.maintenance</field>
+            <field name="prefix">Request/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+    <data noupdate="1">
+        <record id="seq_real_estate_lease_payment" model="ir.sequence">
+            <field name="name">Real Estate Lease Payment</field>
+            <field name="code">real_estate.lease.payment</field>
+            <field name="prefix">PAY/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
 </odoo>

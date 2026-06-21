@@ -10,7 +10,7 @@
                 <field name="price"/>
                 <field name="agent_id"/>
                 <field name="description"/>
-                <field name="deposite_required"/>
+                <field name="deposit_required"/>
             </tree>
         </field>
     </record>
@@ -24,19 +24,24 @@
                     <button name="mark_as_available" string="Mark as available" type="object" invisible="available" groups="real_estate.group_property_manager"/>
                     <button name="basic_rent" string="Basic Rent" type="object"/>
                     <button name="add_price" string="add price" type="object" invisible="price >=1000"/>
+                    <button name="send_reminder_if_available" string="Send Email To Agent" type="object"/>
                     <button name="get_available_properties" string="get available properties" type="object"/>
+                    <button name="action_export_excel" string="Export to Excel" type="object"/>
+                    <button name="action_print_property_summary" string="Print Summary" type="object"/>
                 </header>
                 <sheet>
                     <group>
                         <group string= "title" >
                             <field name="name"/>
                             <field name="price"/>
-                            <field name="agent_id"/>
-                            <field name="available"/>
+                            <field name="bedrooms"/>
+                            <field name="created_from_api"/>
                         </group>
                         <group string= "titlee" >
                             <field name="description"/>
-                            <field name="deposite_required"/>
+                            <field name="deposit_required"/>
+                            <field name="available"/>
+                            <field name="agent_id"/>
                         </group>
                     </group>
                     <notebook>
@@ -51,11 +56,50 @@
                                     <field name="start_date"/>
                                     <field name="end_date"/>
                                 </tree>
-                            </field>                                
+                            </field>
                         </page>
                     </notebook>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                    <field name="activity_ids"/>
+                </div>
             </form>
         </field>
+    </record>
+    <record id="view_property_search" model="ir.ui.view">
+        <field name="name">real_estate.property.search</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <search string="Search Properties">
+                <field name="name"/>
+                <field name="agent_id"/>
+                <separator/>
+                <filter string="Available"
+                    name="available"
+
+                    domain="[('available', '=', True)]"/>
+                <filter string="created from API"
+                    name="created_from_api"
+                    domain="[('created_from_api', '=', True)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Property Type"
+                        name="group_by_property_type"
+                        context="{'group_by': 'property_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_report_property_summary" model="ir.actions.report">
+        <field name="name">Property Summary</field>
+        <field name="model">real_estate.property</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">real_estate.report_property_summary</field>
+        <field name="report_file">real_estate.report_property_summary</field>
+        <field name="binding_model_id" ref="model_real_estate_property"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Property Summary - %s' % (object.name)</field>
     </record>
 </odoo>
