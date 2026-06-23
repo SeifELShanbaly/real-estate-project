@@ -13,6 +13,8 @@ class Property(models.Model):
     name = fields.Char(string="Property Name", required=True, index=True)
     description = fields.Text(string="Description")
     bedrooms = fields.Integer(string="Number of Bedrooms")
+    bathrooms = fields.Integer(string="Bathrooms")
+    square_feet = fields.Float(string="Square Feet")
     agent_id = fields.Many2one(
         "res.users", string="Agent", default=lambda self: self.env.user, index=True
     )
@@ -20,6 +22,7 @@ class Property(models.Model):
     # === FINANCIAL FIELDS ===
     price = fields.Float(string="Monthly Rent", required=True)
     created_from_api = fields.Boolean(string="Created From API", readonly=True )
+    crm_lead_id = fields.Many2one("crm.lead", string="Related CRM Lead", index=True)
 
     deposit_required = fields.Float(string="security deposit")
     available = fields.Boolean(string="Available", default=True, index=True)
@@ -35,8 +38,8 @@ class Property(models.Model):
     )
 
     def write(self, vals):
-        if not self.env.user.has_group("real_estate.group_property_manager"):
-            raise ValidationError("Only Property Managers can control properties")
+        # if not self.env.user.has_group("real_estate.group_property_manager"):
+        #     raise ValidationError("Only Property Managers can control properties")
         # vals["available"] = True
         return super().write(vals)
 

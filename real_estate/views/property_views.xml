@@ -35,6 +35,8 @@
                             <field name="name"/>
                             <field name="price"/>
                             <field name="bedrooms"/>
+                            <field name="bathrooms"/>
+                            <field name="square_feet"/>
                             <field name="created_from_api"/>
                         </group>
                         <group string= "titlee" >
@@ -42,6 +44,7 @@
                             <field name="deposit_required"/>
                             <field name="available"/>
                             <field name="agent_id"/>
+                            <field name="crm_lead_id"/>
                         </group>
                     </group>
                     <notebook>

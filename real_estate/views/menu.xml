@@ -41,7 +41,7 @@
         </field>
     </record>
     <record id="action_lease_payment" model="ir.actions.act_window">
-        <field name="name">Lease Payments</field>
+        <field name="name">Payments</field>
         <field name="res_model">lease.payment</field>
         <field name="view_mode">tree,form</field>
         <field name="help" type="html">

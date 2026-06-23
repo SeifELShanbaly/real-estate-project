@@ -8,7 +8,7 @@ class RealEstateAPI(http.Controller):
     @http.route(
         "/api/crm_lead/create",
         type="json",
-        auth="public",
+        auth="user",
         methods=["POST"],
         csrf=False,
     )
